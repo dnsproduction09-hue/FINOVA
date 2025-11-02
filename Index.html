@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINOVA - Investissement</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+body {font-family: Arial, sans-serif; background:linear-gradient(to bottom,#e0f7e9,#f0f9ff); margin:0; padding:0;}
+header {background:linear-gradient(to right,#2ecc71,#27ae60); color:white; padding:25px; text-align:center; font-size:2em; font-weight:bold; text-shadow:1px 1px #000;}
+.container {max-width: 800px; margin: 25px auto; padding:30px; background:white; border-radius:20px; box-shadow:0 0 20px rgba(0,0,0,0.25); animation:fadeIn 1s;}
+@keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+input, button {padding:14px; margin:8px 0; width:100%; border-radius:10px; border:1px solid #ccc; font-size:1em; transition:0.3s;}
+button {background:linear-gradient(to right,#f1c40f,#f39c12); color:white; border:none; cursor:pointer; font-weight:bold;}
+button:hover {background:linear-gradient(to right,#f39c12,#e67e22); transform:scale(1.05);}
+.tableau {margin-top:20px; width:100%; border-collapse: collapse; animation:slideDown 0.7s;}
+.tableau th, .tableau td {border:1px solid #ccc; padding:12px; text-align:center; background:#ecf0f1;}
+@keyframes slideDown {from {transform:translateY(-20px); opacity:0;} to {transform:translateY(0); opacity:1;}}
+.info {background:#dff0d8; padding:12px; border-radius:10px; margin-bottom:15px; color:#155724; font-weight:bold;}
+.warning {background:#fcf8e3; padding:14px; border-radius:10px; margin-bottom:15px; color:#8a6d3b; font-weight:bold;}
+.fa-money-bill-wave {color:#27ae60; margin-right:8px;}
+</style>
+</head>
+<body><header><i class="fas fa-money-bill-wave"></i>FINOVA - Investissement</header><div class="container" id="signupDiv">
+<h2>Inscription Investisseur</h2>
+<div class="info"><i class="fas fa-info-circle"></i> Après l'inscription, un agent FINOVA vous contactera sur WhatsApp pour gérer vos dépôts et retraits.</div>
+<div class="warning"><i class="fas fa-exclamation-triangle"></i> Montant minimum à investir : 3.000 FCFA pour un bénéfice garanti de 10.000 FCFA. Pour plus d'informations, contactez-nous sur WhatsApp.</div>
+<input type="text" placeholder="Nom complet" id="nom" required>
+<input type="text" placeholder="Numéro WhatsApp" id="whatsapp" required>
+<button onclick="signup()"><i class="fas fa-paper-plane"></i> S'inscrire via WhatsApp</button>
+</div><div class="container" id="dashboardDiv" style="display:none;">
+<h2>Tableau de bord</h2>
+<div class="info"><i class="fas fa-info-circle"></i> Pour déposer ou retirer de l'argent, cliquez sur le bouton ci-dessous pour contacter un agent FINOVA via WhatsApp.</div>
+<p>Solde actuel (info visuelle) : <span id="solde">0</span> FCFA</p>
+<button onclick="contactAgent('déposer')"><i class="fas fa-arrow-up"></i> Déposer de l'argent</button>
+<button onclick="contactAgent('retirer')"><i class="fas fa-arrow-down"></i> Retirer de l'argent</button>
+<button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Se déconnecter</button><table class="tableau">
+<tr><th>Historique des actions</th></tr>
+<tbody id="historique"></tbody>
+</table>
+</div><script>
+// Ton numéro WhatsApp FINOVA
+const FINOVA_NUMBER = "237640037080";
+
+// Formulaire vers WhatsApp
+function signup(){
+    const nom = document.getElementById("nom").value;
+    const whatsapp = document.getElementById("whatsapp").value;
+    if(!nom || !whatsapp){alert("Veuillez remplir tous les champs."); return;}
+    let message = `Nouvel investisseur FINOVA: ${nom}, WhatsApp: ${whatsapp}. Veuillez contacter l'investisseur pour gérer les transactions.`;
+    window.open(`https://wa.me/${FINOVA_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+    alert("Votre inscription a été envoyée à un agent FINOVA sur WhatsApp !");
+    document.getElementById("signupDiv").style.display="none";
+    document.getElementById("dashboardDiv").style.display="block";
+    document.getElementById("historique").innerHTML="<tr><td>Inscription envoyée à FINOVA</td></tr>";
+}
+
+// Dépôt ou retrait via WhatsApp
+function contactAgent(action){
+    let message = `Bonjour FINOVA, je souhaite ${action} de l'argent sur mon compte FINOVA.`;
+    window.open(`https://wa.me/${FINOVA_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+    document.getElementById("historique").innerHTML += `<tr><td>Demande de ${action} envoyée à FINOVA</td></tr>`;
+}
+
+// Déconnexion
+function logout(){location.reload();}
+</script></body>
+</html>
